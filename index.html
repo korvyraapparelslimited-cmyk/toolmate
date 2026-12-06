@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ToolMate | Free Online Tools Hindi English</title>
-<meta name="description" content="Free online tools in Hindi and English: word counter, age calculator, EMI calculator, percentage calculator, text case converter.">
+<meta name="description" content="Free online tools in Hindi and English: word counter, age, EMI, percentage, text case, QR code, image compressor, image to PDF, PDF merger, YouTube thumbnail resizer.">
 <style>
 :root{--bg:#f4f5f2;--ink:#1d2731;--mute:#5b6671;--card:#fff;--line:#d5d9d6;--accent:#f2b705;--steel:#23313f;--on-steel:#f4f5f2}
 @media (prefers-color-scheme:dark){:root{--bg:#161d24;--ink:#eef0ee;--mute:#a3adb6;--card:#1f2a34;--line:#34414d;--accent:#f2b705;--steel:#0f151b;--on-steel:#eef0ee}}
@@ -31,6 +31,16 @@ textarea{min-height:120px;resize:vertical}
 .out{margin-top:14px;padding:12px;border-radius:6px;background:var(--bg);font-weight:600;min-height:3em;white-space:pre-line}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 footer{padding:26px 0 40px;color:var(--mute);text-align:center;font-size:.9rem}
+.hint{color:var(--mute);font-size:.9rem;margin:6px 0 0}
+ul.files{list-style:none;margin:10px 0 0;padding:0}
+ul.files li{display:flex;gap:6px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:6px;margin-top:6px;background:var(--bg)}
+ul.files .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sm{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px;cursor:pointer;min-width:38px}
+.dl{display:inline-block;margin-top:8px;background:var(--accent);color:#1d2731;padding:8px 14px;border-radius:6px;font-weight:700;text-decoration:none}
+canvas{max-width:100%;height:auto;display:block;margin-top:12px;background:#fff;border-radius:6px}
+input[type=file]{padding:8px}input[type=color]{height:42px;padding:4px}
+.res{padding:8px 0;border-bottom:1px solid var(--line);font-weight:400;word-break:break-word}
+.out{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -39,7 +49,7 @@ footer{padding:26px 0 40px;color:var(--mute);text-align:center;font-size:.9rem}
 <div class="hero"><h1 data-k="h1">Free online tools you can use right now</h1><p data-k="sub">No sign-up. No download. Works on your phone.</p></div>
 </div></header>
 <main class="wrap">
-<nav aria-label="Tools"><a href="#wc" data-k="n1">Word counter</a><a href="#age" data-k="n2">Age calculator</a><a href="#emi" data-k="n3">EMI calculator</a><a href="#pct" data-k="n4">Percentage</a><a href="#case" data-k="n5">Text case</a></nav>
+<nav aria-label="Tools"><a href="#wc" data-k="n1">Word counter</a><a href="#age" data-k="n2">Age calculator</a><a href="#emi" data-k="n3">EMI calculator</a><a href="#pct" data-k="n4">Percentage</a><a href="#case" data-k="n5">Text case</a><a href="#qr" data-k="n6">QR code</a><a href="#cmp" data-k="n7">Compress image</a><a href="#i2p" data-k="n8">Image to PDF</a><a href="#mg" data-k="n9">Merge PDF</a><a href="#yt" data-k="n10">YouTube thumbnail</a></nav>
 
 <section id="wc"><h2 data-k="n1">Word counter</h2>
 <label for="wct" data-k="wcl">Type or paste your text</label><textarea id="wct"></textarea>
@@ -66,8 +76,44 @@ footer{padding:26px 0 40px;color:var(--mute);text-align:center;font-size:.9rem}
 <section id="case"><h2 data-k="n5">Text case converter</h2>
 <label for="ct" data-k="wcl">Type or paste your text</label><textarea id="ct"></textarea>
 <button class="btn" data-c="u" type="button">UPPERCASE</button><button class="btn" data-c="l" type="button">lowercase</button><button class="btn" data-c="t" type="button">Title Case</button></section>
+
+<section id="qr"><h2 data-k="n6">QR code</h2>
+<label for="qrt" data-k="qrl">Text or link</label><textarea id="qrt" style="min-height:80px"></textarea>
+<label for="qrs" data-k="qrs">Size</label><select id="qrs"><option value="300">300 px</option><option value="600" selected>600 px</option><option value="1000">1000 px</option></select>
+<button class="btn" id="qrbtn" type="button" data-k="qrb">Create QR code</button>
+<div class="out" id="qro"></div></section>
+
+<section id="cmp"><h2 data-k="n7">Compress image</h2>
+<label for="cmpf" data-k="pickimg">Choose images</label><input type="file" id="cmpf" accept="image/*" multiple><ul class="files" id="cmpl"></ul>
+<div class="row"><div><label for="cmpq" data-k="cq">Quality</label><select id="cmpq"><option value="90">90%</option><option value="75" selected>75%</option><option value="60">60%</option><option value="40">40%</option></select></div>
+<div><label for="cmpw" data-k="cw">Maximum width</label><input type="number" id="cmpw" min="0" placeholder="1920"></div></div>
+<p class="hint" data-k="hint1">Everything happens on your device.</p>
+<button class="btn" id="cmpbtn" type="button" data-k="cb">Compress</button>
+<div class="out" id="cmpo"></div></section>
+
+<section id="i2p"><h2 data-k="n8">Image to PDF</h2>
+<label for="i2pf" data-k="pickimg">Choose images</label><input type="file" id="i2pf" accept="image/*" multiple><ul class="files" id="i2pl"></ul>
+<label for="i2pm" data-k="ps">Page size</label><select id="i2pm"><option value="a4" data-k="ps1">A4 page, image fitted</option><option value="same" data-k="ps2">Same size as the image</option></select>
+<p class="hint" data-k="hint1">Everything happens on your device.</p>
+<button class="btn" id="i2pbtn" type="button" data-k="pb">Create PDF</button>
+<div class="out" id="i2po"></div></section>
+
+<section id="mg"><h2 data-k="n9">Merge PDF</h2>
+<label for="mgf" data-k="pickpdf">Choose PDF files</label><input type="file" id="mgf" accept="application/pdf,.pdf" multiple><ul class="files" id="mgl"></ul>
+<p class="hint" data-k="hint1">Everything happens on your device.</p>
+<button class="btn" id="mgbtn" type="button" data-k="mb">Merge PDFs</button>
+<div class="out" id="mgo"></div></section>
+
+<section id="yt"><h2 data-k="n10">YouTube thumbnail</h2>
+<label for="ytf" data-k="pickone">Choose an image</label><input type="file" id="ytf" accept="image/*">
+<div class="row"><div><label for="ytm" data-k="ym">How to fit</label><select id="ytm"><option value="crop" data-k="ym1">Crop to fill the frame</option><option value="fit" data-k="ym2">Fit whole image (add background)</option></select></div>
+<div><label for="ytc" data-k="yc">Background colour</label><input type="color" id="ytc" value="#000000"></div></div>
+<button class="btn" id="ytbtn" type="button" data-k="yb">Resize to 1280×720</button>
+<div class="out" id="yto"></div></section>
 </main>
 <footer>ToolMate © 2026 · <span data-k="foot">Free tools in Hindi and English</span></footer>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="js/qr.js"></script>
 <script>
 var T={en:{h1:"Free online tools you can use right now",sub:"No sign-up. No download. Works on your phone.",n1:"Word counter",n2:"Age calculator",n3:"EMI calculator",n4:"Percentage",n5:"Text case",wcl:"Type or paste your text",agel:"Date of birth",calc:"Calculate",emp:"Loan amount (₹)",emr:"Yearly interest (%)",emn:"Months",pa:"Percent (%)",pb:"Of number",foot:"Free tools in Hindi and English",
 words:"Words",chars:"Characters",lines:"Lines",age:"You are {y} years, {m} months, {d} days old.",bad:"Please enter a valid date of birth.",emi:"Monthly EMI: ₹{e}\nTotal payment: ₹{t}\nTotal interest: ₹{i}",pr:"{a}% of {b} = {r}",bad2:"Please enter valid numbers."},
@@ -99,5 +145,6 @@ document.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){v
 x.value=c==="u"?x.value.toUpperCase():c==="l"?x.value.toLowerCase():x.value.toLowerCase().replace(/(^|\s)(\S)/g,function(_,s,ch){return s+ch.toUpperCase()})}});
 apply();
 </script>
+<script src="js/tools2.js"></script>
 </body>
 </html>
