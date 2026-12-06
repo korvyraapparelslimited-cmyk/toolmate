@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolMate | Free Online Tools Hindi English</title>
+<meta name="description" content="Free online tools in Hindi and English: word counter, age calculator, EMI calculator, percentage calculator, text case converter.">
+<style>
+:root{--bg:#f4f5f2;--ink:#1d2731;--mute:#5b6671;--card:#fff;--line:#d5d9d6;--accent:#f2b705;--steel:#23313f;--on-steel:#f4f5f2}
+@media (prefers-color-scheme:dark){:root{--bg:#161d24;--ink:#eef0ee;--mute:#a3adb6;--card:#1f2a34;--line:#34414d;--accent:#f2b705;--steel:#0f151b;--on-steel:#eef0ee}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari","Nirmala UI",sans-serif}
+header{background:var(--steel);color:var(--on-steel);border-bottom:6px solid var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-weight:800;font-size:1.4rem;letter-spacing:.5px}
+button,select,input,textarea{font:inherit;color:inherit}
+.lang{background:var(--accent);color:#1d2731;border:0;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.15;margin:10px 0 8px}
+.hero{padding:18px 0 34px}.hero p{max-width:34em;margin:0;color:#c9d1d8}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+nav a{padding:8px 14px;border:2px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;background:var(--card);font-weight:600}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:none}
+section{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:8px;padding:20px;margin:18px 0}
+h2{margin:0 0 12px;font-size:1.3rem}
+label{display:block;margin:10px 0 4px;font-weight:600;color:var(--mute);font-size:.95rem}
+input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+textarea{min-height:120px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.btn{margin-top:12px;margin-right:8px;background:var(--steel);color:var(--on-steel);border:0;border-radius:6px;padding:10px 18px;font-weight:700;cursor:pointer}
+.out{margin-top:14px;padding:12px;border-radius:6px;background:var(--bg);font-weight:600;min-height:3em;white-space:pre-line}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{padding:26px 0 40px;color:var(--mute);text-align:center;font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><span class="logo">ToolMate</span><button class="lang" id="lang" type="button">हिंदी</button></div>
+<div class="hero"><h1 data-k="h1">Free online tools you can use right now</h1><p data-k="sub">No sign-up. No download. Works on your phone.</p></div>
+</div></header>
+<main class="wrap">
+<nav aria-label="Tools"><a href="#wc" data-k="n1">Word counter</a><a href="#age" data-k="n2">Age calculator</a><a href="#emi" data-k="n3">EMI calculator</a><a href="#pct" data-k="n4">Percentage</a><a href="#case" data-k="n5">Text case</a></nav>
+
+<section id="wc"><h2 data-k="n1">Word counter</h2>
+<label for="wct" data-k="wcl">Type or paste your text</label><textarea id="wct"></textarea>
+<div class="out" id="wco"></div></section>
+
+<section id="age"><h2 data-k="n2">Age calculator</h2>
+<label for="dob" data-k="agel">Date of birth</label><input type="date" id="dob">
+<button class="btn" id="agebtn" type="button" data-k="calc">Calculate</button>
+<div class="out" id="ageo"></div></section>
+
+<section id="emi"><h2 data-k="n3">EMI calculator</h2>
+<div class="row"><div><label for="p" data-k="emp">Loan amount (₹)</label><input type="number" id="p" min="0" value="500000"></div>
+<div><label for="r" data-k="emr">Yearly interest (%)</label><input type="number" id="r" min="0" step="0.1" value="10"></div>
+<div><label for="n" data-k="emn">Months</label><input type="number" id="n" min="1" value="36"></div></div>
+<button class="btn" id="embtn" type="button" data-k="calc">Calculate</button>
+<div class="out" id="emo"></div></section>
+
+<section id="pct"><h2 data-k="n4">Percentage calculator</h2>
+<div class="row"><div><label for="a" data-k="pa">Percent (%)</label><input type="number" id="a" value="15"></div>
+<div><label for="b" data-k="pb">Of number</label><input type="number" id="b" value="2000"></div></div>
+<button class="btn" id="pctbtn" type="button" data-k="calc">Calculate</button>
+<div class="out" id="pcto"></div></section>
+
+<section id="case"><h2 data-k="n5">Text case converter</h2>
+<label for="ct" data-k="wcl">Type or paste your text</label><textarea id="ct"></textarea>
+<button class="btn" data-c="u" type="button">UPPERCASE</button><button class="btn" data-c="l" type="button">lowercase</button><button class="btn" data-c="t" type="button">Title Case</button></section>
+</main>
+<footer>ToolMate © 2026 · <span data-k="foot">Free tools in Hindi and English</span></footer>
+<script>
+var T={en:{h1:"Free online tools you can use right now",sub:"No sign-up. No download. Works on your phone.",n1:"Word counter",n2:"Age calculator",n3:"EMI calculator",n4:"Percentage",n5:"Text case",wcl:"Type or paste your text",agel:"Date of birth",calc:"Calculate",emp:"Loan amount (₹)",emr:"Yearly interest (%)",emn:"Months",pa:"Percent (%)",pb:"Of number",foot:"Free tools in Hindi and English",
+words:"Words",chars:"Characters",lines:"Lines",age:"You are {y} years, {m} months, {d} days old.",bad:"Please enter a valid date of birth.",emi:"Monthly EMI: ₹{e}\nTotal payment: ₹{t}\nTotal interest: ₹{i}",pr:"{a}% of {b} = {r}",bad2:"Please enter valid numbers."},
+hi:{h1:"मुफ़्त ऑनलाइन टूल, अभी इस्तेमाल करें",sub:"न साइन-अप, न डाउनलोड। फ़ोन पर भी चलता है।",n1:"शब्द गिनें",n2:"उम्र कैलकुलेटर",n3:"EMI कैलकुलेटर",n4:"प्रतिशत",n5:"टेक्स्ट केस",wcl:"अपना टेक्स्ट लिखें या पेस्ट करें",agel:"जन्म तिथि",calc:"निकालें",emp:"लोन राशि (₹)",emr:"सालाना ब्याज (%)",emn:"महीने",pa:"प्रतिशत (%)",pb:"किस संख्या का",foot:"हिंदी और अंग्रेज़ी में मुफ़्त टूल",
+words:"शब्द",chars:"अक्षर",lines:"पंक्तियाँ",age:"आपकी उम्र {y} साल, {m} महीने, {d} दिन है।",bad:"कृपया सही जन्म तिथि चुनें।",emi:"मासिक EMI: ₹{e}\nकुल भुगतान: ₹{t}\nकुल ब्याज: ₹{i}",pr:"{b} का {a}% = {r}",bad2:"कृपया सही संख्याएँ भरें।"}};
+var L=localStorage.getItem("tm-lang")||"en";
+function $(i){return document.getElementById(i)}
+function f(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
+function apply(){try{localStorage.setItem("tm-lang",L)}catch(e){}
+document.documentElement.lang=L;$("lang").textContent=L==="en"?"हिंदी":"English";
+document.querySelectorAll("[data-k]").forEach(function(e){e.textContent=T[L][e.dataset.k]});count()}
+function count(){var v=$("wct").value,w=v.trim()?v.trim().split(/\s+/).length:0,t=T[L];
+$("wco").textContent=t.words+": "+w+"  |  "+t.chars+": "+v.length+"  |  "+t.lines+": "+(v?v.split("\n").length:0)}
+function age(){var d=new Date($("dob").value),n=new Date(),t=T[L];
+if(isNaN(d)||d>n){$("ageo").textContent=t.bad;return}
+var y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth(),dd=n.getDate()-d.getDate();
+if(dd<0){m--;dd+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}
+if(m<0){y--;m+=12}$("ageo").textContent=f(t.age,{y:y,m:m,d:dd})}
+function emi(){var P=+$("p").value,R=+$("r").value/1200,N=+$("n").value,t=T[L];
+if(!(P>0)||!(N>0)||R<0){$("emo").textContent=t.bad2;return}
+var e=R===0?P/N:P*R*Math.pow(1+R,N)/(Math.pow(1+R,N)-1),fm=function(x){return Math.round(x).toLocaleString("en-IN")};
+$("emo").textContent=f(t.emi,{e:fm(e),t:fm(e*N),i:fm(e*N-P)})}
+function pct(){var a=parseFloat($("a").value),b=parseFloat($("b").value),t=T[L];
+if(isNaN(a)||isNaN(b)){$("pcto").textContent=t.bad2;return}
+$("pcto").textContent=f(t.pr,{a:a,b:b,r:+(a*b/100).toFixed(4)})}
+$("lang").onclick=function(){L=L==="en"?"hi":"en";apply()};
+$("wct").oninput=count;$("agebtn").onclick=age;$("embtn").onclick=emi;$("pctbtn").onclick=pct;
+document.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){var x=$("ct"),c=b.dataset.c;
+x.value=c==="u"?x.value.toUpperCase():c==="l"?x.value.toLowerCase():x.value.toLowerCase().replace(/(^|\s)(\S)/g,function(_,s,ch){return s+ch.toUpperCase()})}});
+apply();
+</script>
+</body>
+</html>
